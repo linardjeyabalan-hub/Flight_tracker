@@ -16,22 +16,22 @@ baggage:
 
 # Use multi-city legs (maps to SerpApi's `multi_city_json`)
 segments:
-  - name: "CMB-HEL"
+  - name: "CMB-HEL_via_SG"
     type: 2
     date: "2027-06-15"
     departure_id: CMB
     arrival_id: HEL
-    include_airlines: "UL, AY"
+    include_airlines: "UL,AY"
     target_flight_number: 
       - "UL 308"
       - "AY 132"
 
-  - name: "CMB-HEL"
+  - name: "CMB-HEL_via_IST"
     type: 2
     date: "2027-06-15"
     departure_id: CMB
     arrival_id: HEL
-    include_airlines: TK
+    include_airlines: "TK"
     target_flight_number:
       - "TK 1131"
       - "TK 1763"

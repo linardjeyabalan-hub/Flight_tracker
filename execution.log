@@ -880,3 +880,15 @@
 2026-12-01 10:35:16 [INFO] Sum of One-Way Tickets (2026-12-01_10-35-05): 2965 CHF
 2026-12-01 10:35:16 [INFO] === Finished run (2026-12-01_10-35-05) ===
 
+2026-12-01 16:21:42 [INFO] === Starting flight tracker run (2026-12-01_16-21-42) ===
+2026-12-01 16:21:42 [INFO] Processing CMB-HEL_via_SG...
+2026-12-01 16:21:47 [INFO]   Flights: UL 308 -> AY 132
+2026-12-01 16:21:47 [INFO]   Price:   2642 CHF
+2026-12-01 16:21:47 [INFO]   URL:     https://www.google.com/travel/flights?hl=en&gl=us&curr=CHF&tfs=CBwQAhomEgoyMDI3LTA2LTE1MgJVTDICQVlqBwgBEgNDTUJyBwgBEgNIRUxAAUABQAJAAkACSAFqAhAFcAGYAQLIAQE&tfu=EgIIAQ
+2026-12-01 16:21:47 [INFO] Processing CMB-HEL_via_IST...
+2026-12-01 16:21:52 [INFO]   Flights: TK 1131 -> TK 1763
+2026-12-01 16:21:52 [INFO]   Price:   3035 CHF
+2026-12-01 16:21:52 [INFO]   URL:     https://www.google.com/travel/flights?hl=en&gl=us&curr=CHF&tfs=CBwQAhoiEgoyMDI3LTA2LTE1MgJUS2oHCAESA0NNQnIHCAESA0hFTEABQAFAAkACQAJIAWoCEAVwAZgBAsgBAQ&tfu=EgIIAQ
+2026-12-01 16:21:52 [INFO] Sum of One-Way Tickets (2026-12-01_16-21-42): 5677 CHF
+2026-12-01 16:21:52 [INFO] === Finished run (2026-12-01_16-21-42) ===
+
