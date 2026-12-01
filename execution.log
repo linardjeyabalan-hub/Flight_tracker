@@ -862,3 +862,11 @@
 2026-11-22 09:10:29 [INFO] Sum of One-Way Tickets (2026-11-22_09-10-14): 5003 CHF
 2026-11-22 09:10:29 [INFO] === Finished run (2026-11-22_09-10-14) ===
 
+2026-12-01 11:25:52 [INFO] === Starting flight tracker run (2026-12-01_11-25-52) ===
+2026-12-01 11:25:52 [INFO] Processing CMB-HEL...
+2026-12-01 11:25:53 [ERROR] API Error for CMB-HEL: Invalid API key. Your API key should be here: https://serpapi.com/manage-api-key
+2026-12-01 11:25:53 [INFO] Processing CMB-HEL...
+2026-12-01 11:25:53 [ERROR] API Error for CMB-HEL: Invalid API key. Your API key should be here: https://serpapi.com/manage-api-key
+2026-12-01 11:25:53 [INFO] Sum of One-Way Tickets (2026-12-01_11-25-52): 0 CHF
+2026-12-01 11:25:53 [INFO] === Finished run (2026-12-01_11-25-52) ===
+

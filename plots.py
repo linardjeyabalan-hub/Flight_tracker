@@ -88,6 +88,6 @@ fig.update_yaxes(title_text="Total Price (CHF)", row=1, col=1)
 fig.update_yaxes(title_text="Leg Price (CHF)", row=2, col=1)
 
 # 4. Save to standalone HTML and open in browser
-output_file = os.path.abspath("price_trends.html")
+output_file = os.path.abspath("price_trends_return.html")
 fig.write_html(output_file, include_plotlyjs="cdn")
 print(f"Chart saved to {output_file}")
