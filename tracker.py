@@ -5,6 +5,7 @@ import os
 import sqlite3
 import requests
 import yaml
+from dotenv import load_dotenv
 
 # Configure logging to write exclusively to execution.log
 logging.basicConfig(
@@ -174,6 +175,7 @@ def save_price(run_id, option_name, flight_data):
     conn.commit()
     conn.close()
 
+load_dotenv()
 
 def main():
     api_key = os.environ.get("SERPAPI_KEY")
