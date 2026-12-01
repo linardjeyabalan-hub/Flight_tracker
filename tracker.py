@@ -1,5 +1,4 @@
 from datetime import datetime
-import json
 import logging
 import os
 import sqlite3
@@ -31,16 +30,22 @@ class GoogleFlightsProvider:
             return True
         if isinstance(target_flights, str):
             target_flights = [target_flights]
-        actual_flights = [
-            f.get("flight_number") for f in flight_option.get("flights", [])
-        ]
-        return all(tf in actual_flights for tf in target_flights)
 
-    def _base_params(self, option):
+        # Normalize whitespace (e.g. "UL 308" vs "UL308") for reliable matching
+        actual_flights = [
+            " ".join(f.get("flight_number", "").split())
+            for f in flight_option.get("flights", [])
+        ]
+        normalized_targets = [
+            " ".join(tf.split()) for tf in target_flights
+        ]
+        return all(tf in actual_flights for tf in normalized_targets)
+
+    def _base_params(self, segment):
         params = {
             "engine": self.search_cfg.get("engine", "google_flights"),
             "api_key": self.api_key,
-            "type": option.get("type", 2),
+            "type": segment.get("type", 2),
             "currency": self.search_cfg.get("currency", "CHF"),
             "hl": self.search_cfg.get("hl", "en"),
             "adults": self.travelers.get("adults", 1),
@@ -50,84 +55,102 @@ class GoogleFlightsProvider:
                 self.baggage.get("exclude_basic_economy", False)
             ).lower(),
         }
-        if option.get("include_airlines"):
-            params["include_airlines"] = option["include_airlines"]
+        if segment.get("include_airlines"):
+            params["include_airlines"] = segment["include_airlines"]
         return params
 
-    def get_flight_data(self, option):
-        search_type = option.get("type", 2)
-        params = self._base_params(option)
+    def get_all_options(self, segment):
+        params = self._base_params(segment)
+        params["departure_id"] = segment["departure_id"]
+        params["arrival_id"] = segment["arrival_id"]
+        params["outbound_date"] = str(segment["date"])
 
-        # --- MULTI-CITY (type: 3) ---
-        if search_type == 3:
-            legs = option.get("legs", [])
-            params["multi_city_json"] = json.dumps([
-                {
-                    "departure_id": leg["departure_id"],
-                    "arrival_id": leg["arrival_id"],
-                    "date": leg["date"],
-                }
-                for leg in legs
-            ])
+        if segment.get("type") == 1 and segment.get("date_back"):
+            params["return_date"] = str(segment["date_back"])
 
-            res1 = requests.get("https://serpapi.com/search", params=params).json()
-            if "error" in res1:
-                logging.error(f"API Error for {option['name']} (Leg 1): {res1['error']}")
-                return None
+        try:
+            response = requests.get(
+                "https://serpapi.com/search",
+                params=params,
+                timeout=30
+            )
+            response.raise_for_status()
+            res = response.json()
+        except requests.RequestException as e:
+            logging.error(f"Request failed for {segment.get('name')}: {e}")
+            return [], None
 
-            options1 = res1.get("best_flights", []) + res1.get("other_flights", [])
-            for opt1 in options1:
-                if self._matches_flights(opt1, legs[0].get("target_flight_number")):
-                    token = opt1.get("departure_token")
-                    flights1 = [f.get("flight_number", "") for f in opt1.get("flights", [])]
-
-                    params2 = params.copy()
-                    params2["departure_token"] = token
-                    res2 = requests.get("https://serpapi.com/search", params=params2).json()
-                    if "error" in res2:
-                        logging.error(f"API Error for {option['name']} (Leg 2): {res2['error']}")
-                        return None
-
-                    google_url = res2.get("search_metadata", {}).get("google_flights_url")
-                    options2 = res2.get("best_flights", []) + res2.get("other_flights", [])
-                    for opt2 in options2:
-                        if self._matches_flights(opt2, legs[1].get("target_flight_number")):
-                            flights2 = [f.get("flight_number", "") for f in opt2.get("flights", [])]
-                            return {
-                                "price": opt2.get("price"),
-                                "flights": " -> ".join(flights1 + flights2),
-                                "url": google_url,
-                            }
-
-            logging.warning(f"No matching multi-city flight found for {option['name']}")
-            return None
-
-        # --- ONE-WAY (type: 2) OR ROUND-TRIP (type: 1) ---
-        params["departure_id"] = option["departure_id"]
-        params["arrival_id"] = option["arrival_id"]
-        params["outbound_date"] = option["date"]
-        if search_type == 1 and option.get("date_back"):
-            params["return_date"] = option["date_back"]
-
-        res = requests.get("https://serpapi.com/search", params=params).json()
         if "error" in res:
-            logging.error(f"API Error for {option['name']}: {res['error']}")
-            return None
+            logging.error(f"API Error for {segment.get('name')}: {res['error']}")
+            return [], None
 
         google_url = res.get("search_metadata", {}).get("google_flights_url")
         all_options = res.get("best_flights", []) + res.get("other_flights", [])
-        for flight_opt in all_options:
-            if self._matches_flights(flight_opt, option.get("target_flight_number")):
-                matched_numbers = " -> ".join(
-                    f.get("flight_number", "") for f in flight_opt.get("flights", [])
-                )
-                return {
-                    "price": flight_opt.get("price"),
-                    "flights": matched_numbers,
-                    "url": google_url,
-                }
 
-        logging.warning(f"No matching flight found for {option['name']}")
+        return all_options, google_url
+
+    def _format_flight_option(self, flight_opt, google_url):
+        flights = flight_opt.get("flights", [])
+        if not flights:
+            return None
+
+        layovers = flight_opt.get("layovers", [])
+        layover_airports = [l.get("id") for l in layovers if l.get("id")]
+        total_layover_mins = sum(l.get("duration", 0) for l in layovers)
+
+        return {
+            "price": flight_opt.get("price"),
+            "flights": " -> ".join(
+                f.get("flight_number", "") for f in flights
+            ),
+            "departure_time": flights[0].get("departure_airport", {}).get("time"),
+            "arrival_time": flights[-1].get("arrival_airport", {}).get("time"),
+            "layover_airport": ", ".join(layover_airports) if layover_airports else None,
+            "layover_minutes": total_layover_mins if layovers else None,
+            "url": google_url,
+        }
+
+    def find_top_cheapest(self, all_options, google_url, segment):
+        candidates = []
+        min_layover = segment.get("min_layover_minutes", 0)
+        max_layover = segment.get("max_layover_minutes", 999999)
+        max_stops = segment.get("max_stops", 99)
+
+        for flight_opt in all_options:
+            flights = flight_opt.get("flights", [])
+            if not flights or flight_opt.get("price") is None:
+                continue
+
+            stops = max(0, len(flights) - 1)
+            if stops > max_stops:
+                continue
+
+            layovers = flight_opt.get("layovers", [])
+            if any(
+                l.get("duration", 0) < min_layover or l.get("duration", 0) > max_layover
+                for l in layovers
+            ):
+                continue
+
+            formatted = self._format_flight_option(flight_opt, google_url)
+            if formatted:
+                candidates.append(formatted)
+
+        candidates.sort(key=lambda x: x["price"])
+        return candidates[:segment.get("top_results", 5)]
+
+    def find_exact_match(self, all_options, google_url, target_flights, segment):
+        for flight_opt in all_options:
+            actual_flights = [
+                f.get("flight_number") for f in flight_opt.get("flights", [])
+            ]
+            logging.info(
+                f"{segment.get('name')} Target={target_flights} Actual={actual_flights}"
+            )
+
+            if self._matches_flights(flight_opt, target_flights):
+                return self._format_flight_option(flight_opt, google_url)
+
         return None
 
 
@@ -137,19 +160,21 @@ def load_config():
 
 
 def init_db():
-    conn = sqlite3.connect("prices.db")
-    conn.execute("""
-        CREATE TABLE IF NOT EXISTS prices (
-            run_id TEXT,
-            timestamp TEXT,
-            option_name TEXT,
-            flights TEXT,
-            price REAL,
-            google_flights_url TEXT
-        )
-    """)
-    conn.commit()
-    conn.close()
+    with sqlite3.connect("prices_1.db") as conn:
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS prices (
+                run_id TEXT,
+                timestamp TEXT,
+                option_name TEXT,
+                flights TEXT,
+                departure_time TEXT,
+                arrival_time TEXT,
+                layover_airport TEXT,
+                layover_minutes INTEGER,
+                price REAL,
+                google_flights_url TEXT
+            )
+        """)
 
 
 def save_price(run_id, option_name, flight_data):
@@ -157,54 +182,76 @@ def save_price(run_id, option_name, flight_data):
         logging.warning(f"Skipping DB insert for {option_name} (no data found).")
         return
 
-    conn = sqlite3.connect("prices.db")
-    conn.execute(
-        """
-        INSERT INTO prices (run_id, timestamp, option_name, flights, price, google_flights_url)
-        VALUES (?, ?, ?, ?, ?, ?)
-        """,
-        (
-            run_id,
-            datetime.now().isoformat(),
-            option_name,
-            flight_data["flights"],
-            flight_data["price"],
-            flight_data["url"],
-        ),
-    )
-    conn.commit()
-    conn.close()
+    with sqlite3.connect("prices_1.db") as conn:
+        conn.execute(
+            """
+            INSERT INTO prices (
+                run_id, timestamp, option_name, flights,
+                departure_time, arrival_time, layover_airport,
+                layover_minutes, price, google_flights_url
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                run_id,
+                datetime.now().isoformat(),
+                option_name,
+                flight_data["flights"],
+                flight_data.get("departure_time"),
+                flight_data.get("arrival_time"),
+                flight_data.get("layover_airport"),
+                flight_data.get("layover_minutes"),
+                flight_data["price"],
+                flight_data["url"],
+            ),
+        )
 
-load_dotenv()
 
 def main():
+    load_dotenv()
     api_key = os.environ.get("SERPAPI_KEY")
-    config = load_config()
-    currency = config.get("search_config", {}).get("currency", "CHF")
+    if not api_key:
+        logging.error("SERPAPI_KEY is missing from environment variables.")
+        return
 
+    config = load_config()
     init_db()
     provider = GoogleFlightsProvider(api_key, config)
 
-    run_id = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-    logging.info(f"=== Starting flight tracker run ({run_id}) ===")
+    run_id = datetime.now().strftime("%Y%m%d_%H%M%S")
+    logging.info(f"Starting flight search run: {run_id}")
 
-    one_way_total = 0
+    for segment in config.get("segments", []):
+        segment_name = segment.get("name", "Unnamed Segment")
+        all_options, google_url = provider.get_all_options(segment)
 
-    for option in config["segments"]:
-        logging.info(f"Processing {option['name']}...")
-        flight_data = provider.get_flight_data(option)
+        if not all_options:
+            logging.warning(f"No flight options returned for {segment_name}")
+            continue
 
-        if flight_data:
-            if option.get("type", 2) == 2:
-                one_way_total += flight_data["price"]
+        mode = segment.get("mode", "exact")
+        target_flights = segment.get("target_flight_number")
 
-            logging.info(f"  Flights: {flight_data['flights']}")
-            logging.info(f"  Price:   {flight_data['price']} {currency}")
-            logging.info(f"  URL:     {flight_data['url']}")
-            save_price(run_id, option["name"], flight_data)
+        if mode == "cheapest" or not target_flights:
+            cheapest_list = provider.find_top_cheapest(
+                all_options, google_url, segment
+            )
 
-    logging.info(f"Sum of One-Way Tickets ({run_id}): {one_way_total} {currency}")
-    logging.info(f"=== Finished run ({run_id}) ===\n")
+            for item in cheapest_list:
+                # e.g. "UL 191 -> AY 122" -> "UL191_AY122"
+                flight_tag = item["flights"].replace(" -> ", "_").replace(" ", "")
+                unique_name = f"{segment_name}_{flight_tag}"
+                save_price(run_id, unique_name, item)
+
+            if not cheapest_list:
+                logging.warning(f"No flights matched filters for {segment_name}")
+        else:
+            match = provider.find_exact_match(
+                all_options, google_url, target_flights, segment
+            )
+            save_price(run_id, segment_name, match)
+
+    logging.info(f"Completed flight search run: {run_id}")
 
 
 if __name__ == "__main__":

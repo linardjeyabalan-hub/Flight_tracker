@@ -902,3 +902,180 @@
 2026-12-01 17:12:13 [INFO] Sum of One-Way Tickets (2026-12-01_17-12-12): 2642 CHF
 2026-12-01 17:12:13 [INFO] === Finished run (2026-12-01_17-12-12) ===
 
+2026-12-01 17:53:56 [INFO] === Starting flight tracker run (2026-12-01_17-53-56) ===
+2026-12-01 17:53:56 [INFO] Processing CMB-HEL_via_SG...
+2026-12-01 17:53:56 [INFO]   Flights: UL 308 -> AY 132
+2026-12-01 17:53:56 [INFO]   Price:   2642 CHF
+2026-12-01 17:53:56 [INFO]   URL:     https://www.google.com/travel/flights?hl=en&gl=us&curr=CHF&tfs=CBwQAhomEgoyMDI3LTA2LTE1MgJVTDICQVlqBwgBEgNDTUJyBwgBEgNIRUxAAUABQAJAAkACSAFqAhAFcAGYAQLIAQE&tfu=EgIIAQ
+2026-12-01 17:53:56 [INFO] Processing CMB-HEL_via_IST...
+2026-12-01 17:53:56 [INFO]   Flights: TK 1131 -> TK 1763
+2026-12-01 17:53:56 [INFO]   Price:   3035 CHF
+2026-12-01 17:53:56 [INFO]   URL:     https://www.google.com/travel/flights?hl=en&gl=us&curr=CHF&tfs=CBwQAhoiEgoyMDI3LTA2LTE1MgJUS2oHCAESA0NNQnIHCAESA0hFTEABQAFAAkACQAJIAWoCEAVwAZgBAsgBAQ&tfu=EgIIAQ
+2026-12-01 17:53:56 [INFO] Processing CMB-HEL_Top5...
+2026-12-01 17:54:02 [INFO] Layovers: [{'duration': 205, 'name': 'Indira Gandhi International Airport', 'id': 'DEL'}]
+2026-12-01 17:54:02 [INFO] Candidate: UL 191 -> AY 122 | Price: 2630
+2026-12-01 17:54:02 [INFO] Layovers: [{'duration': 65, 'name': 'Istanbul Airport', 'id': 'IST'}]
+2026-12-01 17:54:02 [INFO] Layovers: [{'duration': 620, 'name': 'Hamad International Airport', 'id': 'DOH'}]
+2026-12-01 17:54:02 [INFO] Layovers: [{'duration': 210, 'name': 'Dubai International Airport', 'id': 'DXB'}]
+2026-12-01 17:54:02 [INFO] Candidate: FZ 570 -> EK 167 | Price: 3506
+2026-12-01 17:54:02 [INFO] Layovers: [{'duration': 175, 'name': 'Dubai International Airport', 'id': 'DXB'}]
+2026-12-01 17:54:02 [INFO] Candidate: EK 649 -> EK 167 | Price: 3506
+2026-12-01 17:54:02 [INFO] Layovers: [{'duration': 470, 'name': 'Dubai International Airport', 'id': 'DXB'}]
+2026-12-01 17:54:02 [INFO] CMB-HEL_Top5_UL191_AY122: UL 191 -> AY 122 2630 CHF
+2026-12-01 17:54:02 [INFO] CMB-HEL_Top5_FZ570_EK167: FZ 570 -> EK 167 3506 CHF
+2026-12-01 17:54:02 [INFO] CMB-HEL_Top5_EK649_EK167: EK 649 -> EK 167 3506 CHF
+2026-12-01 17:54:02 [INFO] Sum of One-Way Tickets (2026-12-01_17-53-56): 5677 CHF
+2026-12-01 17:54:02 [INFO] === Finished run (2026-12-01_17-53-56) ===
+
+2026-12-01 18:26:05 [INFO] === Starting flight tracker run (2026-12-01_18-26-05) ===
+2026-12-01 18:26:05 [INFO] Processing CMB-HEL_via_SG...
+2026-12-01 18:26:09 [INFO]   Flights: UL 308 -> AY 132
+2026-12-01 18:26:09 [INFO]   Price:   2637 CHF
+2026-12-01 18:26:09 [INFO]   URL:     https://www.google.com/travel/flights?hl=en&gl=us&curr=CHF&tfs=CBwQAhomEgoyMDI3LTA2LTE1MgJVTDICQVlqBwgBEgNDTUJyBwgBEgNIRUxAAUABQAJAAkACSAFqAhAFcAGYAQLIAQE&tfu=EgIIAQ
+2026-12-01 18:27:46 [INFO] === Starting flight tracker run (2026-12-01_18-27-46) ===
+2026-12-01 18:27:46 [INFO] Processing CMB-HEL_via_SG...
+2026-12-01 18:27:47 [INFO]   Flights: UL 308 -> AY 132
+2026-12-01 18:27:47 [INFO]   Price:   2637 CHF
+2026-12-01 18:27:47 [INFO]   URL:     https://www.google.com/travel/flights?hl=en&gl=us&curr=CHF&tfs=CBwQAhomEgoyMDI3LTA2LTE1MgJVTDICQVlqBwgBEgNDTUJyBwgBEgNIRUxAAUABQAJAAkACSAFqAhAFcAGYAQLIAQE&tfu=EgIIAQ
+2026-12-01 18:27:47 [INFO] Processing CMB-HEL_via_IST...
+2026-12-01 18:27:53 [INFO]   Flights: TK 1131 -> TK 1763
+2026-12-01 18:27:53 [INFO]   Price:   3030 CHF
+2026-12-01 18:27:53 [INFO]   URL:     https://www.google.com/travel/flights?hl=en&gl=us&curr=CHF&tfs=CBwQAhoiEgoyMDI3LTA2LTE1MgJUS2oHCAESA0NNQnIHCAESA0hFTEABQAFAAkACQAJIAWoCEAVwAZgBAsgBAQ&tfu=EgIIAQ
+2026-12-01 18:27:53 [INFO] Processing CMB-HEL_Top5...
+2026-12-01 18:27:53 [INFO] Layovers: [{'duration': 205, 'name': 'Indira Gandhi International Airport', 'id': 'DEL'}]
+2026-12-01 18:27:53 [INFO] Candidate: UL 191 -> AY 122 | Price: 2630
+2026-12-01 18:27:53 [INFO] Layovers: [{'duration': 65, 'name': 'Istanbul Airport', 'id': 'IST'}]
+2026-12-01 18:27:53 [INFO] Layovers: [{'duration': 620, 'name': 'Hamad International Airport', 'id': 'DOH'}]
+2026-12-01 18:27:53 [INFO] Layovers: [{'duration': 210, 'name': 'Dubai International Airport', 'id': 'DXB'}]
+2026-12-01 18:27:53 [INFO] Candidate: FZ 570 -> EK 167 | Price: 3506
+2026-12-01 18:27:53 [INFO] Layovers: [{'duration': 175, 'name': 'Dubai International Airport', 'id': 'DXB'}]
+2026-12-01 18:27:53 [INFO] Candidate: EK 649 -> EK 167 | Price: 3506
+2026-12-01 18:27:53 [INFO] Layovers: [{'duration': 470, 'name': 'Dubai International Airport', 'id': 'DXB'}]
+2026-12-01 18:27:53 [INFO] CMB-HEL_Top5_UL191_AY122: UL 191 -> AY 122 2630 CHF
+2026-12-01 18:27:53 [INFO] CMB-HEL_Top5_FZ570_EK167: FZ 570 -> EK 167 3506 CHF
+2026-12-01 18:27:53 [INFO] CMB-HEL_Top5_EK649_EK167: EK 649 -> EK 167 3506 CHF
+2026-12-01 18:27:53 [INFO] Sum of One-Way Tickets (2026-12-01_18-27-46): 5667 CHF
+2026-12-01 18:27:53 [INFO] === Finished run (2026-12-01_18-27-46) ===
+
+2026-12-01 21:14:42 [INFO] === Starting flight tracker run (2026-12-01_21-14-42) ===
+2026-12-01 21:14:42 [INFO] Processing CMB-HEL_via_SG...
+2026-12-01 21:14:50 [WARNING] No matching flight found for CMB-HEL_via_SG
+2026-12-01 21:14:50 [INFO] Processing CMB-HEL_via_IST...
+2026-12-01 21:14:59 [INFO]   Flights: TK 1131 -> TK 1763
+2026-12-01 21:14:59 [INFO]   Price:   2991 CHF
+2026-12-01 21:14:59 [INFO]   URL:     https://www.google.com/travel/flights?hl=en&gl=us&curr=CHF&tfs=CBwQAhoiEgoyMDI3LTA2LTE1MgJUS2oHCAESA0NNQnIHCAESA0hFTEABQAFAAkACQAJIAWoCEAVwAZgBAsgBAQ&tfu=EgIIAQ
+2026-12-01 21:14:59 [INFO] Processing CMB-HEL_Top5...
+2026-12-01 21:15:03 [INFO] Layovers: [{'duration': 205, 'name': 'Indira Gandhi International Airport', 'id': 'DEL'}]
+2026-12-01 21:15:03 [INFO] Candidate: UL 191 -> AY 122 | Price: 2588
+2026-12-01 21:15:03 [INFO] Layovers: [{'duration': 65, 'name': 'Istanbul Airport', 'id': 'IST'}]
+2026-12-01 21:15:03 [INFO] Layovers: [{'duration': 175, 'name': 'Dubai International Airport', 'id': 'DXB'}]
+2026-12-01 21:15:03 [INFO] Candidate: EK 649 -> EK 167 | Price: 3382
+2026-12-01 21:15:03 [INFO] Layovers: [{'duration': 555, 'name': 'Suvarnabhumi Airport', 'id': 'BKK'}]
+2026-12-01 21:15:03 [INFO] Layovers: [{'duration': 160, 'name': 'Singapore Changi Airport', 'id': 'SIN'}]
+2026-12-01 21:15:03 [INFO] Candidate: UL 308 -> AY 132 | Price: 2647
+2026-12-01 21:15:03 [INFO] Layovers: [{'duration': 690, 'name': 'Heathrow Airport', 'id': 'LHR'}]
+2026-12-01 21:15:03 [INFO] Layovers: [{'duration': 620, 'name': 'Hamad International Airport', 'id': 'DOH'}]
+2026-12-01 21:15:03 [INFO] Layovers: [{'duration': 210, 'name': 'Dubai International Airport', 'id': 'DXB'}]
+2026-12-01 21:15:03 [INFO] Candidate: FZ 570 -> EK 167 | Price: 3508
+2026-12-01 21:15:03 [INFO] CMB-HEL_Top5_UL191_AY122: UL 191 -> AY 122 2588 CHF
+2026-12-01 21:15:03 [INFO] CMB-HEL_Top5_UL308_AY132: UL 308 -> AY 132 2647 CHF
+2026-12-01 21:15:03 [INFO] CMB-HEL_Top5_EK649_EK167: EK 649 -> EK 167 3382 CHF
+2026-12-01 21:15:03 [INFO] CMB-HEL_Top5_FZ570_EK167: FZ 570 -> EK 167 3508 CHF
+2026-12-01 21:15:03 [INFO] Sum of One-Way Tickets (2026-12-01_21-14-42): 2991 CHF
+2026-12-01 21:15:03 [INFO] === Finished run (2026-12-01_21-14-42) ===
+
+2026-12-01 21:28:19 [INFO] === Starting flight tracker run (2026-12-01_21-28-19) ===
+2026-12-01 21:28:19 [INFO] Processing CMB-HEL_via_SG...
+2026-12-01 21:28:19 [WARNING] No matching flight found for CMB-HEL_via_SG
+2026-12-01 21:28:19 [INFO] Processing CMB-HEL_via_IST...
+2026-12-01 21:28:20 [INFO]   Flights: TK 1131 -> TK 1763
+2026-12-01 21:28:20 [INFO]   Price:   2991 CHF
+2026-12-01 21:28:20 [INFO]   URL:     https://www.google.com/travel/flights?hl=en&gl=us&curr=CHF&tfs=CBwQAhoiEgoyMDI3LTA2LTE1MgJUS2oHCAESA0NNQnIHCAESA0hFTEABQAFAAkACQAJIAWoCEAVwAZgBAsgBAQ&tfu=EgIIAQ
+2026-12-01 21:28:20 [INFO] Processing CMB-HEL_Top5...
+2026-12-01 21:28:20 [INFO] Layovers: [{'duration': 205, 'name': 'Indira Gandhi International Airport', 'id': 'DEL'}]
+2026-12-01 21:28:20 [INFO] Candidate: UL 191 -> AY 122 | Price: 2588
+2026-12-01 21:28:20 [INFO] Layovers: [{'duration': 65, 'name': 'Istanbul Airport', 'id': 'IST'}]
+2026-12-01 21:28:20 [INFO] Layovers: [{'duration': 175, 'name': 'Dubai International Airport', 'id': 'DXB'}]
+2026-12-01 21:28:20 [INFO] Candidate: EK 649 -> EK 167 | Price: 3382
+2026-12-01 21:28:20 [INFO] Layovers: [{'duration': 555, 'name': 'Suvarnabhumi Airport', 'id': 'BKK'}]
+2026-12-01 21:28:20 [INFO] Layovers: [{'duration': 160, 'name': 'Singapore Changi Airport', 'id': 'SIN'}]
+2026-12-01 21:28:20 [INFO] Candidate: UL 308 -> AY 132 | Price: 2647
+2026-12-01 21:28:20 [INFO] Layovers: [{'duration': 690, 'name': 'Heathrow Airport', 'id': 'LHR'}]
+2026-12-01 21:28:20 [INFO] Layovers: [{'duration': 620, 'name': 'Hamad International Airport', 'id': 'DOH'}]
+2026-12-01 21:28:20 [INFO] Layovers: [{'duration': 210, 'name': 'Dubai International Airport', 'id': 'DXB'}]
+2026-12-01 21:28:20 [INFO] Candidate: FZ 570 -> EK 167 | Price: 3508
+2026-12-01 21:28:20 [INFO] CMB-HEL_Top5_UL191_AY122: UL 191 -> AY 122 2588 CHF
+2026-12-01 21:28:20 [INFO] CMB-HEL_Top5_UL308_AY132: UL 308 -> AY 132 2647 CHF
+2026-12-01 21:28:20 [INFO] CMB-HEL_Top5_EK649_EK167: EK 649 -> EK 167 3382 CHF
+2026-12-01 21:28:20 [INFO] CMB-HEL_Top5_FZ570_EK167: FZ 570 -> EK 167 3508 CHF
+2026-12-01 21:28:20 [INFO] Sum of One-Way Tickets (2026-12-01_21-28-19): 2991 CHF
+2026-12-01 21:28:20 [INFO] === Finished run (2026-12-01_21-28-19) ===
+
+2026-12-01 21:34:29 [INFO] === Starting flight tracker run (2026-12-01_21-34-29) ===
+2026-12-01 21:34:29 [INFO] Processing CMB-HEL_via_SG...
+2026-12-01 21:34:30 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 191', 'AY 122']
+2026-12-01 21:34:30 [WARNING] No matching flight found for CMB-HEL_via_SG
+2026-12-01 21:34:30 [INFO] Processing CMB-HEL_via_IST...
+2026-12-01 21:34:30 [INFO] CMB-HEL_via_IST Target=['TK 1131', 'TK 1763'] Actual=['TK 1131', 'TK 1763']
+2026-12-01 21:34:30 [INFO]   Flights: TK 1131 -> TK 1763
+2026-12-01 21:34:30 [INFO]   Price:   2991 CHF
+2026-12-01 21:34:30 [INFO]   URL:     https://www.google.com/travel/flights?hl=en&gl=us&curr=CHF&tfs=CBwQAhoiEgoyMDI3LTA2LTE1MgJUS2oHCAESA0NNQnIHCAESA0hFTEABQAFAAkACQAJIAWoCEAVwAZgBAsgBAQ&tfu=EgIIAQ
+2026-12-01 21:34:30 [INFO] Processing CMB-HEL_Top5...
+2026-12-01 21:34:30 [INFO] Layovers: [{'duration': 205, 'name': 'Indira Gandhi International Airport', 'id': 'DEL'}]
+2026-12-01 21:34:30 [INFO] Candidate: UL 191 -> AY 122 | Price: 2588
+2026-12-01 21:34:30 [INFO] Layovers: [{'duration': 65, 'name': 'Istanbul Airport', 'id': 'IST'}]
+2026-12-01 21:34:30 [INFO] Layovers: [{'duration': 175, 'name': 'Dubai International Airport', 'id': 'DXB'}]
+2026-12-01 21:34:30 [INFO] Candidate: EK 649 -> EK 167 | Price: 3382
+2026-12-01 21:34:30 [INFO] Layovers: [{'duration': 555, 'name': 'Suvarnabhumi Airport', 'id': 'BKK'}]
+2026-12-01 21:34:30 [INFO] Layovers: [{'duration': 160, 'name': 'Singapore Changi Airport', 'id': 'SIN'}]
+2026-12-01 21:34:30 [INFO] Candidate: UL 308 -> AY 132 | Price: 2647
+2026-12-01 21:34:30 [INFO] Layovers: [{'duration': 690, 'name': 'Heathrow Airport', 'id': 'LHR'}]
+2026-12-01 21:34:30 [INFO] Layovers: [{'duration': 620, 'name': 'Hamad International Airport', 'id': 'DOH'}]
+2026-12-01 21:34:30 [INFO] Layovers: [{'duration': 210, 'name': 'Dubai International Airport', 'id': 'DXB'}]
+2026-12-01 21:34:30 [INFO] Candidate: FZ 570 -> EK 167 | Price: 3508
+2026-12-01 21:34:30 [INFO] CMB-HEL_Top5_UL191_AY122: UL 191 -> AY 122 2588 CHF
+2026-12-01 21:34:30 [INFO] CMB-HEL_Top5_UL308_AY132: UL 308 -> AY 132 2647 CHF
+2026-12-01 21:34:30 [INFO] CMB-HEL_Top5_EK649_EK167: EK 649 -> EK 167 3382 CHF
+2026-12-01 21:34:30 [INFO] CMB-HEL_Top5_FZ570_EK167: FZ 570 -> EK 167 3508 CHF
+2026-12-01 21:34:30 [INFO] Sum of One-Way Tickets (2026-12-01_21-34-29): 2991 CHF
+2026-12-01 21:34:30 [INFO] === Finished run (2026-12-01_21-34-29) ===
+
+2026-12-01 22:59:49 [INFO] Starting flight search run: 20261201_225949
+2026-12-01 22:59:50 [ERROR] Request failed for CMB-HEL_via_SG: Expecting value: line 1 column 1 (char 0)
+2026-12-01 22:59:50 [WARNING] No flight options returned for CMB-HEL_via_SG
+2026-12-01 22:59:50 [ERROR] Request failed for CMB-HEL_via_IST: Expecting value: line 1 column 1 (char 0)
+2026-12-01 22:59:50 [WARNING] No flight options returned for CMB-HEL_via_IST
+2026-12-01 22:59:51 [ERROR] Request failed for CMB-HEL_Top5: Expecting value: line 1 column 1 (char 0)
+2026-12-01 22:59:51 [WARNING] No flight options returned for CMB-HEL_Top5
+2026-12-01 22:59:51 [INFO] Completed flight search run: 20261201_225949
+2026-12-01 23:03:10 [INFO] Starting flight search run: 20261201_230310
+2026-12-01 23:03:13 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 191', 'AY 122']
+2026-12-01 23:03:13 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 404', 'AY 146']
+2026-12-01 23:03:13 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 308', 'AY 132']
+2026-12-01 23:03:15 [INFO] CMB-HEL_via_IST Target=['TK 1131', 'TK 1763'] Actual=['TK 1131', 'TK 1763']
+2026-12-01 23:03:26 [INFO] Completed flight search run: 20261201_230310
+2026-12-01 23:16:51 [INFO] Starting flight search run: 20261201_231651
+2026-12-01 23:16:52 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 191', 'AY 122']
+2026-12-01 23:16:52 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 404', 'AY 146']
+2026-12-01 23:16:52 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 308', 'AY 132']
+2026-12-01 23:16:52 [INFO] CMB-HEL_via_IST Target=['TK 1131', 'TK 1763'] Actual=['TK 1131', 'TK 1763']
+2026-12-01 23:16:52 [INFO] Completed flight search run: 20261201_231651
+2026-12-01 23:23:33 [INFO] Starting flight search run: 20261201_232333
+2026-12-01 23:23:33 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 191', 'AY 122']
+2026-12-01 23:23:33 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 404', 'AY 146']
+2026-12-01 23:23:33 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 308', 'AY 132']
+2026-12-01 23:23:34 [INFO] CMB-HEL_via_IST Target=['TK 731', 'TK 1763'] Actual=['TK 1131', 'TK 1763']
+2026-12-01 23:23:34 [WARNING] Skipping DB insert for CMB-HEL_via_IST (no data found).
+2026-12-01 23:23:34 [INFO] Completed flight search run: 20261201_232333
+2026-12-01 23:27:59 [INFO] Starting flight search run: 20261201_232759
+2026-12-01 23:27:59 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 191', 'AY 122']
+2026-12-01 23:27:59 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 404', 'AY 146']
+2026-12-01 23:27:59 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 308', 'AY 132']
+2026-12-01 23:27:59 [INFO] CMB-HEL_via_IST Target=['TK 1131', 'TK 1763'] Actual=['TK 1131', 'TK 1763']
+2026-12-01 23:28:00 [INFO] Completed flight search run: 20261201_232759
+2026-12-01 23:33:46 [INFO] Starting flight search run: 20261201_233346
+2026-12-01 23:33:46 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 191', 'AY 122']
+2026-12-01 23:33:46 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 404', 'AY 146']
+2026-12-01 23:33:46 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 308', 'AY 132']
+2026-12-01 23:33:47 [INFO] CMB-HEL_via_IST Target=['TK 1131', 'TK 1763'] Actual=['TK 1131', 'TK 1763']
+2026-12-01 23:33:47 [INFO] Completed flight search run: 20261201_233346

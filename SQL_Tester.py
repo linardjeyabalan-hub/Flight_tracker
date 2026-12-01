@@ -1,6 +1,6 @@
 import sqlite3
 
-conn = sqlite3.connect("prices.db")
+conn = sqlite3.connect("prices_1.db")
 
 cursor = conn.execute("SELECT * FROM prices")
 

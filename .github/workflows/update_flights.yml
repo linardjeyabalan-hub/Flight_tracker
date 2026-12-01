@@ -3,7 +3,7 @@ name: Update Flight Prices and Plot
 on:
   schedule:
     # Runs every 3 hours (at 00:00, 03:00, 06:00, 09:00, 12:00, 15:00, 18:00, 21:00 UTC)
-    - cron: '30 */3 * * *'
+    - cron: '0 7 * * *'
   workflow_dispatch: # Allows you to trigger a manual run anytime from the Actions tab
 
 permissions:
@@ -24,7 +24,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install requests pyyaml pandas plotly
+          pip install requests pyyaml python-dotenv pandas plotly
 
       - name: Run flight price tracker
         env:

@@ -36,3 +36,16 @@ segments:
       - "TK 1131"
       - "TK 1763"
 
+  - name: "CMB-HEL_Top5"
+    mode: cheapest
+
+    departure_id: CMB
+    arrival_id: HEL
+    date: 2027-06-15
+
+    max_stops: 1
+
+    min_layover_minutes: 150
+    max_layover_minutes: 300
+
+    top_results: 5
