@@ -1161,3 +1161,11 @@
 2026-12-10 09:07:49 [ERROR] Request failed for CMB-HEL_Top5: 429 Client Error: Too Many Requests for url: https://serpapi.com/search?engine=google_flights&api_key=a30b91f2a2448fb06a0a6778f92d2a9db971ca82d8eae4e748ac42cf927c9407&type=2&currency=CHF&hl=en&adults=2&children=3&bags=5&exclude_basic=true&departure_id=CMB&arrival_id=HEL&outbound_date=2027-06-15
 2026-12-10 09:07:49 [WARNING] No flight options returned for CMB-HEL_Top5
 2026-12-10 09:07:49 [INFO] Completed flight search run: 20261210_090749
+2026-12-11 08:54:47 [INFO] Starting flight search run: 20261211_085447
+2026-12-11 08:54:47 [ERROR] Request failed for CMB-HEL_via_SG: 429 Client Error: Too Many Requests for url: https://serpapi.com/search?engine=google_flights&api_key=a30b91f2a2448fb06a0a6778f92d2a9db971ca82d8eae4e748ac42cf927c9407&type=2&currency=CHF&hl=en&adults=2&children=3&bags=5&exclude_basic=true&include_airlines=UL%2CAY&departure_id=CMB&arrival_id=HEL&outbound_date=2027-06-15
+2026-12-11 08:54:47 [WARNING] No flight options returned for CMB-HEL_via_SG
+2026-12-11 08:54:47 [ERROR] Request failed for CMB-HEL_via_IST: 429 Client Error: Too Many Requests for url: https://serpapi.com/search?engine=google_flights&api_key=a30b91f2a2448fb06a0a6778f92d2a9db971ca82d8eae4e748ac42cf927c9407&type=2&currency=CHF&hl=en&adults=2&children=3&bags=5&exclude_basic=true&include_airlines=TK&departure_id=CMB&arrival_id=HEL&outbound_date=2027-06-15
+2026-12-11 08:54:47 [WARNING] No flight options returned for CMB-HEL_via_IST
+2026-12-11 08:54:47 [ERROR] Request failed for CMB-HEL_Top5: 429 Client Error: Too Many Requests for url: https://serpapi.com/search?engine=google_flights&api_key=a30b91f2a2448fb06a0a6778f92d2a9db971ca82d8eae4e748ac42cf927c9407&type=2&currency=CHF&hl=en&adults=2&children=3&bags=5&exclude_basic=true&departure_id=CMB&arrival_id=HEL&outbound_date=2027-06-15
+2026-12-11 08:54:47 [WARNING] No flight options returned for CMB-HEL_Top5
+2026-12-11 08:54:47 [INFO] Completed flight search run: 20261211_085447
