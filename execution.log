@@ -1214,3 +1214,9 @@
 2026-12-17 07:53:33 [WARNING] No flight options returned for CMB-HEL_via_SG
 2026-12-17 07:53:44 [INFO] CMB-HEL_via_IST Target=['TK 1131', 'TK 1763'] Actual=['TK 1131', 'TK 1763']
 2026-12-17 07:53:52 [INFO] Completed flight search run: 20261217_075324
+2026-12-18 07:56:08 [INFO] Starting flight search run: 20261218_075608
+2026-12-18 07:56:12 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 191', 'AY 122']
+2026-12-18 07:56:12 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 406', 'AY 146']
+2026-12-18 07:56:12 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 308', 'AY 132']
+2026-12-18 07:56:23 [INFO] CMB-HEL_via_IST Target=['TK 1131', 'TK 1763'] Actual=['TK 1131', 'TK 1763']
+2026-12-18 07:56:27 [INFO] Completed flight search run: 20261218_075608
