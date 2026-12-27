@@ -1268,3 +1268,9 @@
 2026-12-26 13:59:51 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 308', 'AY 132']
 2026-12-26 13:59:53 [INFO] CMB-HEL_via_IST Target=['TK 1131', 'TK 1763'] Actual=['TK 1131', 'TK 1763']
 2026-12-26 13:59:57 [INFO] Completed flight search run: 20261226_135948
+2026-12-27 14:17:24 [INFO] Starting flight search run: 20261227_141724
+2026-12-27 14:17:29 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 191', 'AY 122']
+2026-12-27 14:17:29 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 406', 'AY 146']
+2026-12-27 14:17:29 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 308', 'AY 132']
+2026-12-27 14:17:41 [INFO] CMB-HEL_via_IST Target=['TK 1131', 'TK 1763'] Actual=['TK 1131', 'TK 1763']
+2026-12-27 14:17:56 [INFO] Completed flight search run: 20261227_141724
