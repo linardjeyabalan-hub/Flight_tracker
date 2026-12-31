@@ -1294,3 +1294,9 @@
 2026-12-30 14:57:27 [ERROR] Request failed for CMB-HEL_Top5: HTTPSConnectionPool(host='serpapi.com', port=443): Read timed out. (read timeout=30)
 2026-12-30 14:57:27 [WARNING] No flight options returned for CMB-HEL_Top5
 2026-12-30 14:57:27 [INFO] Completed flight search run: 20261230_145557
+2026-12-31 15:08:08 [INFO] Starting flight search run: 20261231_150808
+2026-12-31 15:08:12 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 191', 'AY 122']
+2026-12-31 15:08:12 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 406', 'AY 146']
+2026-12-31 15:08:12 [INFO] CMB-HEL_via_SG Target=['UL 308', 'AY 132'] Actual=['UL 308', 'AY 132']
+2026-12-31 15:08:14 [INFO] CMB-HEL_via_IST Target=['TK 1131', 'TK 1763'] Actual=['TK 1131', 'TK 1763']
+2026-12-31 15:08:28 [INFO] Completed flight search run: 20261231_150808
